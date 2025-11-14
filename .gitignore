@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Certificates (DO NOT COMMIT PRIVATE KEYS)
+certs/*.key.pem
+
+# Environment files
+.env.example
+
+
+# Logs
+*.log
+
+# Wireshark captures
+*.pcap
+
+# OS junk
+.DS_Store
+Thumbs.db
