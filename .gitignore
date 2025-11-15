@@ -1,10 +1,15 @@
-@"
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+*.so
 
 # Virtual environment
 .venv/
+venv/
+env/
 
 # Certificates (DO NOT COMMIT PRIVATE KEYS)
 certs/*.key.pem
@@ -13,10 +18,12 @@ certs/*.key.*
 
 # Environment files
 .env
-
+.env.local
+.env.production
 
 # Logs
 *.log
+logs/
 
 # Wireshark captures
 *.pcap
@@ -25,8 +32,22 @@ certs/*.key.*
 *.sql
 mysql_dump.sql
 
+# Test files and temporary scripts
+test_*.py
+debug_*.py
+*_test.py
+temp_*.py
+setup_*.py
+
 # OS / editor junk
 .DS_Store
 Thumbs.db
 .vscode/
-"@ > .gitignore
+.idea/
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
