@@ -11,6 +11,7 @@ __pycache__/
 venv/
 env/
 
+
 # Certificates (DO NOT COMMIT PRIVATE KEYS)
 certs/*.key.pem
 certs/*.key
@@ -20,6 +21,7 @@ certs/*.key.*
 .env
 .env.local
 .env.production
+.env.example
 
 # Logs
 *.log
@@ -38,6 +40,9 @@ debug_*.py
 *_test.py
 temp_*.py
 setup_*.py
+test.py
+test_queries.py
+
 
 # OS / editor junk
 .DS_Store
