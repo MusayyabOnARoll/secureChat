@@ -100,30 +100,19 @@ def verify_certificate_signature(cert_pem: str, ca_cert_pem: str) -> bool:
         
         # Verify signature
         try:
+            # For RSA with SHA256, we need to use the proper padding and hash algorithm
+            from cryptography.hazmat.primitives.asymmetric import padding
             ca_public_key.verify(
                 cert.signature,
                 cert.tbs_certificate_bytes,
-                cert.signature_algorithm_oid._name.replace('_', '').upper()
+                padding.PKCS1v15(),
+                hashes.SHA256()
             )
             return True
         except InvalidSignature:
             raise BadCertError("Certificate signature verification failed")
         except Exception as e:
-            # Try with different signature verification approach
-            try:
-                # For RSA with SHA256, we need to use the proper padding
-                from cryptography.hazmat.primitives.asymmetric import padding
-                ca_public_key.verify(
-                    cert.signature,
-                    cert.tbs_certificate_bytes,
-                    padding.PKCS1v15(),
-                    hashes.SHA256()
-                )
-                return True
-            except InvalidSignature:
-                raise BadCertError("Certificate signature verification failed")
-            except Exception as e2:
-                raise BadCertError(f"Certificate signature verification error: {e2}")
+            raise BadCertError(f"Certificate signature verification error: {e}")
                 
     except BadCertError:
         raise

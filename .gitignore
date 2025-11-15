@@ -5,34 +5,75 @@ __pycache__/
 *.pyd
 .Python
 *.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
 
 # Virtual environment
 .venv/
 venv/
 env/
+ENV/
 
+# Certificates and Private Keys (SECURITY CRITICAL - DO NOT COMMIT)
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+certs/
+certificates/
+ca_cert.pem
+ca_key.pem
+*_cert.pem
+*_key.pem
+client*.pem
+server*.pem
+localhost*.pem
 
-# Certificates (DO NOT COMMIT PRIVATE KEYS)
-certs/*.key.pem
-certs/*.key
-certs/*.key.*
+# Database files and credentials
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+*.accdb
+database.db
+SecureChat.db
+*.sql
+mysql_dump.sql
 
-# Environment files
+# Transcript and session files (contain sensitive data)
+*transcript*.txt
+client_transcript_*.txt
+server_transcript_*.txt
+session_*.txt
+*.receipt
+
+# Environment and configuration files
 .env
 .env.local
 .env.production
 .env.example
+config.ini
+settings.ini
+database.ini
 
-# Logs
+# Logs and debug files
 *.log
 logs/
+debug/
+*.debug
+error.log
+access.log
 
-# Wireshark captures
+# Network captures and security analysis
 *.pcap
-
-# Database dumps
-*.sql
-mysql_dump.sql
+*.pcapng
+*.cap
+wireshark/
+network_captures/
 
 # Test files and temporary scripts
 test_*.py
@@ -42,17 +83,68 @@ temp_*.py
 setup_*.py
 test.py
 test_queries.py
+manual_test_*.py
+scratch_*.py
 
-
-# OS / editor junk
-.DS_Store
-Thumbs.db
+# IDE and Editor files
 .vscode/
 .idea/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
 
-# Windows
-Thumbs.db
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
 ehthumbs.db
+Thumbs.db
 Desktop.ini
+$RECYCLE.BIN/
+
+# Windows specific
+*.lnk
+*.exe
+*.msi
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+*.temp
+*~
+.#*
+#*#
+
+# Documentation builds
+docs/_build/
+site/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Kiro IDE specific (if any)
+.kiro/cache/
+.kiro/temp/
+.kiro/logs/
+
+# Personal notes and TODO files
+TODO.txt
+NOTES.txt
+personal_notes.md
+scratch.md

@@ -68,7 +68,12 @@ def serialize_message(message: BaseModel) -> str:
     Returns:
         str: JSON-serialized message
     """
-    return message.json()
+    if hasattr(message, 'model_dump_json'):
+        # Pydantic v2
+        return message.model_dump_json()
+    else:
+        # Pydantic v1 fallback
+        return message.json()
 
 
 def serialize_message_bytes(message: BaseModel) -> bytes:
@@ -80,7 +85,12 @@ def serialize_message_bytes(message: BaseModel) -> bytes:
     Returns:
         bytes: JSON-serialized message as bytes
     """
-    return message.json().encode('utf-8')
+    if hasattr(message, 'model_dump_json'):
+        # Pydantic v2
+        return message.model_dump_json().encode('utf-8')
+    else:
+        # Pydantic v1 fallback
+        return message.json().encode('utf-8')
 
 
 def deserialize_message(json_str: str, message_class: type) -> BaseModel:
@@ -97,7 +107,12 @@ def deserialize_message(json_str: str, message_class: type) -> BaseModel:
         ValueError: If JSON is invalid or doesn't match model
     """
     try:
-        return message_class.parse_raw(json_str)
+        if hasattr(message_class, 'model_validate_json'):
+            # Pydantic v2
+            return message_class.model_validate_json(json_str)
+        else:
+            # Pydantic v1 fallback
+            return message_class.parse_raw(json_str)
     except Exception as e:
         raise ValueError(f"Failed to deserialize message: {e}")
 
@@ -116,7 +131,12 @@ def deserialize_message_bytes(json_bytes: bytes, message_class: type) -> BaseMod
         ValueError: If JSON is invalid or doesn't match model
     """
     try:
-        return message_class.parse_raw(json_bytes)
+        if hasattr(message_class, 'model_validate_json'):
+            # Pydantic v2
+            return message_class.model_validate_json(json_bytes)
+        else:
+            # Pydantic v1 fallback
+            return message_class.parse_raw(json_bytes)
     except Exception as e:
         raise ValueError(f"Failed to deserialize message: {e}")
 
