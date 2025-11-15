@@ -1,3 +1,4 @@
+@"
 # Python
 __pycache__/
 *.pyc
@@ -7,9 +8,11 @@ __pycache__/
 
 # Certificates (DO NOT COMMIT PRIVATE KEYS)
 certs/*.key.pem
+certs/*.key
+certs/*.key.*
 
 # Environment files
-.env.example
+.env
 
 
 # Logs
@@ -18,6 +21,12 @@ certs/*.key.pem
 # Wireshark captures
 *.pcap
 
-# OS junk
+# Database dumps
+*.sql
+mysql_dump.sql
+
+# OS / editor junk
 .DS_Store
 Thumbs.db
+.vscode/
+"@ > .gitignore
