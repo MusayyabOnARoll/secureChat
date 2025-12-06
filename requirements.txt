@@ -1,5 +1,7 @@
 cryptography
-PyMySQL
+pymssql
+pyodbc
+python-decouple
 python-dotenv
 pydantic
 rich

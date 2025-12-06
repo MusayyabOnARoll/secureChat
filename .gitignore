@@ -76,7 +76,7 @@ wireshark/
 network_captures/
 
 # Test files and temporary scripts
-test_*.py
+
 debug_*.py
 *_test.py
 temp_*.py
